@@ -1,0 +1,103 @@
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/poppins/800.css';
+@import '@fontsource/source-code-pro/500.css';
+@import 'material-symbols/outlined.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens from studio_ui_design/content_studio_design_system.md.
+   Each colour is "R G B"; an optional --<name>-a sets the base alpha (dark glass). */
+:root {
+  color-scheme: light;
+  --surface: 255 255 255;
+  --on-surface: 7 10 46;
+  --on-surface-variant: 69 70 84;
+  --surface-container-lowest: 255 255 255;
+  --surface-container-low: 242 239 251;
+  --surface-container: 232 233 251;
+  --surface-container-high: 216 218 250;
+  --primary: 14 19 175;
+  --on-primary: 255 255 255;
+  --accent: 255 194 14;
+  --on-accent: 7 10 46;
+  --outline: 198 197 215;
+  --outline-variant: 226 225 243;
+  --inverse: 7 10 46;
+  --on-inverse: 255 255 255;
+  --track: #C6C5D7;
+  --ring-fg: #0E13AF;
+}
+
+.dark {
+  color-scheme: dark;
+  --surface: 7 10 46;            --surface-a: 0.55;
+  --on-surface: 255 255 255;
+  --on-surface-variant: 184 188 224;
+  --surface-container-lowest: 255 255 255; --surface-container-lowest-a: 0.03;
+  --surface-container-low: 255 255 255;    --surface-container-low-a: 0.05;
+  --surface-container: 255 255 255;        --surface-container-a: 0.08;
+  --surface-container-high: 255 255 255;   --surface-container-high-a: 0.14;
+  --primary: 255 194 14;
+  --on-primary: 7 10 46;
+  --accent: 255 194 14;
+  --on-accent: 7 10 46;
+  --outline: 255 255 255;         --outline-a: 0.16;
+  --outline-variant: 255 255 255; --outline-variant-a: 0.10;
+  --inverse: 255 255 255;
+  --on-inverse: 7 10 46;
+  --track: rgba(255, 255, 255, 0.15);
+  --ring-fg: #FFC20E;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-surface text-on-surface font-body antialiased;
+    font-feature-settings: 'tnum' 0;
+  }
+  .dark body { background: linear-gradient(135deg, #070A2E 0%, #0B0F4A 50%, #070A2E 100%) fixed; }
+  ::selection { background: #FFC20E; color: #070A2E; }
+  :focus-visible { outline: 2px solid rgb(var(--primary)); outline-offset: 2px; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
+  select option { color: #070A2E; background: #fff; }
+}
+
+@layer components {
+  /* Glass card: solid tint in light, frosted glass in dark. */
+  .card { @apply rounded-xl bg-surface-container border border-outline-variant; }
+  .dark .card { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+  .card-hover { @apply transition-transform duration-card-hover ease-card-hover hover:-translate-y-0.5; }
+  .field {
+    @apply w-full min-h-[36px] px-3 py-1.5 rounded-md bg-surface border border-outline text-on-surface text-body-sm
+      placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary;
+  }
+  select.field { padding-right: 2.25rem; background-position: right 0.5rem center; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-md font-label text-label-sm
+      transition-colors duration-state-change ease-state-change disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary { @apply btn bg-accent text-on-accent hover:brightness-95 px-4; }
+  .btn-blue { @apply btn bg-primary text-on-primary hover:opacity-90; }
+  .btn-secondary { @apply btn bg-surface border border-outline text-on-surface hover:bg-surface-container-high; }
+  .btn-ghost { @apply btn text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high; }
+  .icon-btn {
+    @apply inline-flex items-center justify-center w-9 h-9 rounded-md text-on-surface-variant hover:text-on-surface
+      hover:bg-surface-container-high transition-colors duration-state-change;
+  }
+  .chip { @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label text-label-sm border; }
+  .kbd { @apply px-1.5 py-0.5 rounded-sm bg-surface-container-high text-on-surface-variant font-mono text-mono-sm; }
+  .num { font-variant-numeric: tabular-nums; }
+  .ms { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; display: inline-block;
+    width: 1em; height: 1em; line-height: 1; overflow: hidden; white-space: nowrap; direction: ltr;
+    vertical-align: middle; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; user-select: none; }
+  .ms-fill { font-variation-settings: 'FILL' 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

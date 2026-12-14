@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "note": "Original background tones composed by make_tone.py. Each is generated to the exact length of the video. Fields: bpm and root (MIDI note of the key's tonic) set the feel; prog lists chords as [semitones above the root, quality]; layers choose instruments and patterns.",
+  "tones": [
+    { "id": "clear-focus", "name": "Clear Focus", "type": "Explainer", "blurb": "Calm and clean. Soft pad with a light plucked pattern; stays out of the narrator's way.", "bpm": 84, "root": 60, "prog": [[0, "maj"], [7, "maj"], [9, "min"], [5, "maj"]],
+      "layers": { "pad": 0.8, "arp": "pluck-up", "bass": "whole", "drums": "none", "bright": 0.45 } },
+    { "id": "warm-classroom", "name": "Warm Classroom", "type": "Explainer", "blurb": "Warm electric-piano chords over a slow, soft pulse. Friendly and unhurried.", "bpm": 72, "root": 65, "prog": [[0, "maj7"], [9, "min7"], [2, "min7"], [7, "dom7"]],
+      "layers": { "pad": 0.55, "keys": "slow", "bass": "root-fifth", "drums": "brush", "bright": 0.35 } },
+    { "id": "curious-minds", "name": "Curious Minds", "type": "Explainer", "blurb": "Light, bouncy plucks and a gentle beat. Keeps a lesson feeling lively without distracting.", "bpm": 96, "root": 67, "prog": [[0, "maj"], [5, "maj"], [9, "min"], [7, "maj"]],
+      "layers": { "pad": 0.5, "arp": "offbeat", "bass": "quarter", "drums": "soft", "bright": 0.55 } },
+    { "id": "deep-think", "name": "Deep Think", "type": "Explainer", "blurb": "Slow, spacious and a little serious. A drifting pad with sparse bells, for harder topics.", "bpm": 64, "root": 62, "mode": "minor", "prog": [[0, "min"], [8, "maj"], [3, "maj"], [10, "maj"]],
+      "layers": { "pad": 1.0, "bell": true, "bass": "whole", "drums": "none", "bright": 0.3 } },
+    { "id": "sunny-steps", "name": "Sunny Steps", "type": "Explainer", "blurb": "Bright and encouraging, with keys and a soft beat. Good for beginner lessons.", "bpm": 90, "root": 69, "prog": [[0, "maj"], [2, "min"], [7, "maj"], [5, "maj"]],
+      "layers": { "pad": 0.45, "keys": "stabs-soft", "arp": "sparse", "bass": "root-fifth", "drums": "soft", "bright": 0.6 } },
+
+    { "id": "big-launch", "name": "Big Launch", "type": "Ad", "blurb": "Fast, bright and confident, with a driving beat. For announcements and launches.", "bpm": 118, "root": 60, "prog": [[0, "maj"], [7, "maj"], [9, "min"], [5, "maj"]],
+      "layers": { "pad": 0.55, "keys": "stabs", "arp": "up8", "bass": "eighth", "drums": "four", "bright": 0.8 } },
+    { "id": "bold-statement", "name": "Bold Statement", "type": "Ad", "blurb": "Punchy bass and short chord hits. Serious, strong and direct.", "bpm": 104, "root": 64, "mode": "minor", "prog": [[0, "min"], [8, "maj"], [3, "maj"], [10, "maj"]],
+      "layers": { "pad": 0.4, "keys": "stabs", "bass": "sync", "drums": "punch", "bright": 0.7 } },
+    { "id": "feel-good", "name": "Feel Good", "type": "Ad", "blurb": "Happy and upbeat with claps and a bright pluck. For friendly, lifestyle-style ads.", "bpm": 112, "root": 62, "prog": [[0, "maj"], [7, "maj"], [4, "min"], [5, "maj"]],
+      "layers": { "pad": 0.45, "arp": "up8", "keys": "slow", "bass": "quarter", "drums": "pop", "bright": 0.75 } },
+    { "id": "night-drive", "name": "Night Drive", "type": "Ad", "blurb": "Dark-neon synth pads and a steady pulse. Stylish and a little cinematic.", "bpm": 100, "root": 66, "mode": "minor", "prog": [[0, "min"], [5, "maj"], [8, "maj"], [3, "maj"]],
+      "layers": { "pad": 0.85, "arp": "offbeat", "bass": "eighth", "drums": "drive", "bright": 0.6 } },
+
+    { "id": "quick-beat", "name": "Quick Beat", "type": "Social", "blurb": "Snappy and modern. Short loops that work for fifteen-second clips.", "bpm": 124, "root": 67, "mode": "minor", "prog": [[0, "min"], [5, "maj"], [8, "maj"], [10, "maj"]],
+      "layers": { "pad": 0.3, "keys": "stabs", "bass": "sync", "drums": "pop", "bright": 0.7 } },
+    { "id": "chill-scroll", "name": "Chill Scroll", "type": "Social", "blurb": "Laid-back lo-fi feel with soft keys and a loose beat.", "bpm": 88, "root": 63, "prog": [[0, "maj7"], [9, "min7"], [5, "maj7"], [7, "dom7"]],
+      "layers": { "pad": 0.35, "keys": "slow", "bass": "root-fifth", "drums": "lofi", "bright": 0.3 } },
+    { "id": "pop-pulse", "name": "Pop Pulse", "type": "Social", "blurb": "Bouncy and bright, made to grab attention in the first second.", "bpm": 128, "root": 60, "prog": [[0, "maj"], [9, "min"], [5, "maj"], [7, "maj"]],
+      "layers": { "pad": 0.4, "arp": "up8", "keys": "stabs", "bass": "eighth", "drums": "four", "bright": 0.85 } },
+    { "id": "story-time", "name": "Story Time", "type": "Social", "blurb": "Soft, acoustic-style plucks. For personal and behind-the-scenes stories.", "bpm": 76, "root": 64, "prog": [[0, "maj"], [7, "maj"], [9, "min"], [5, "maj"]],
+      "layers": { "pad": 0.4, "arp": "pluck-up", "bass": "whole", "drums": "brush", "bright": 0.4 } },
+
+    { "id": "clean-showcase", "name": "Clean Showcase", "type": "Product", "blurb": "Minimal and modern. Crisp pulses over a clear pad, for a product on a plain background.", "bpm": 100, "root": 64, "prog": [[0, "maj"], [7, "maj"], [9, "min"], [5, "maj"]],
+      "layers": { "pad": 0.6, "arp": "sparse", "bass": "whole", "drums": "soft", "bright": 0.65 } },
+    { "id": "premium-glow", "name": "Premium Glow", "type": "Product", "blurb": "Lush and slow, with bell tones. Feels expensive and calm.", "bpm": 80, "root": 70, "prog": [[0, "maj7"], [4, "min7"], [9, "min7"], [5, "maj7"]],
+      "layers": { "pad": 0.9, "bell": true, "keys": "slow", "bass": "whole", "drums": "none", "bright": 0.4 } },
+    { "id": "studio-light", "name": "Studio Light", "type": "Product", "blurb": "Warm keys and a light beat, like a bright studio. Friendly and polished.", "bpm": 92, "root": 57, "mode": "minor", "prog": [[0, "min7"], [8, "maj7"], [3, "maj7"], [10, "dom7"]],
+      "layers": { "pad": 0.5, "keys": "slow", "arp": "offbeat", "bass": "root-fifth", "drums": "soft", "bright": 0.5 } }
+  ]
+}

@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Studio (Light) — Content Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy-deep': '#070A2E',
+        'brand-navy': '#0B0F4A',
+        'brand-blue': '#0E13AF',
+        'brand-yellow': '#FFC20E',
+        'brand-indigo': '#5A5FD6',
+        'status-ready': '#17A663',
+        'on-status-ready': '#042616',
+        'status-working': '#FFC20E',
+        'on-status-working': '#070A2E',
+        'status-attention': '#E5383B',
+        'on-status-attention': '#0F0F0F',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#070A2E',
+        'light-on-surface-variant': '#454654',
+        'light-surface-container-low': '#F2EFFB',
+        'light-surface-container': '#E8E9FB',
+        'light-surface-container-high': '#D8DAFA',
+        'light-primary': '#0E13AF',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#FFC20E',
+        'light-on-secondary': '#070A2E',
+        'light-outline': '#C6C5D7',
+        'light-outline-variant': '#E2E1F3',
+        'dark-surface': '#070A2E',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#B8BCE0',
+        'dark-surface-container-low': '#0B0F4A',
+        'dark-surface-container': '#14195C',
+        'dark-surface-container-high': '#1E2470',
+        'dark-primary': '#FFC20E',
+        'dark-on-primary': '#070A2E',
+        'dark-secondary': '#5A5FD6',
+        'dark-on-secondary': '#FFFFFF',
+        'dark-outline': '#2D337A',
+        'dark-outline-variant': '#1F2460',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '200ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'ease-out',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary selection:text-light-on-secondary">
+  <div class="min-h-[1024px] flex bg-light-surface relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Icon Rail -->
+    <aside aria-label="Primary navigation" class="relative z-30 w-16 shrink-0 min-h-[1024px] bg-light-surface-container border-r border-light-outline-variant flex flex-col items-center justify-between py-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-4 w-full">
+        <a href="../home-dashboard-light/HomeDashboardLight.html" aria-label="Content Studio Home" class="group relative w-10 h-10 rounded-md bg-light-primary flex items-center justify-center text-light-secondary font-headline text-title-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          CS
+          <span role="tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change ease-state-change absolute left-full ml-3 px-2.5 py-1 rounded-md bg-light-on-surface text-light-surface font-label text-label-sm whitespace-nowrap z-50">Content Studio</span>
+        </a>
+
+        <nav class="flex flex-col items-center gap-1.5 w-full px-2 mt-2">
+          <a href="../home-dashboard-light/HomeDashboardLight.html" aria-label="Home" class="group relative w-11 h-11 rounded-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+            <span role="tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change ease-state-change absolute left-full ml-3 px-2.5 py-1 rounded-md bg-light-on-surface text-light-surface font-label text-label-sm whitespace-nowrap z-50">Home</span>
+          </a>
+          <a href="../course-library-light/CourseLibraryLight.html" aria-label="Courses" class="group relative w-11 h-11 rounded-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">folder_copy</span>
+            <span role="tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change ease-state-change absolute left-full ml-3 px-2.5 py-1 rounded-md bg-light-on-surface text-light-surface font-label text-label-sm whitespace-nowrap z-50">Courses</span>
+          </a>
+          <a href="../script-editor-light/ScriptEditorLight.html" aria-label="Scripts" class="group relative w-11 h-11 rounded-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">description</span>
+            <span role="tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change ease-state-change absolute left-full ml-3 px-2.5 py-1 rounded-md bg-light-on-surface text-light-surface font-label text-label-sm whitespace-nowrap z-50">Scripts</span>
+          </a>
+          <a href="../voice-studio-light/VoiceStudioLight.html" aria-current="page" aria-label="Voice" class="group relative w-11 h-11 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">graphic_eq</span>
+            <span role="tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change ease-state-change absolute left-full ml-3 px-2.5 py-1 rounded-md bg-light-on-surface text-light-surface font-label text-label-sm whitespace-nowrap z-50">Voice</span>
+          </a>
+          <a href="../scenes-timeline-light/ScenesTimelineEditorLight.html" aria-label="Scenes and Timeline" class="group relative w-11 h-11 rounded-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">view_timeline</span>
+            <span role="tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change ease-state-change absolute left-full ml-3 px-2.5 py-1 rounded-md bg-light-on-surface text-light-surface font-label text-label-sm whitespace-nowrap z-50">Scenes &amp; Timeline</span>
+          </a>
+          <a href="../brand-kits-light/BrandKitsLight.html" aria-label="Brand Kits" class="group relative w-11 h-11 rounded-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">palette</span>
+            <span role="tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change ease-state-change absolute left-full ml-3 px-2.5 py-1 rounded-md bg-light-on-surface text-light-surface font-label text-label-sm whitespace-nowrap z-50">Brand Kits</span>
+          </a>
+          <a href="../captions-light/CaptionsEditorLight.html" aria-label="Captions" class="group relative w-11 h-11 rounded-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">closed_caption</span>
+            <span role="tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change ease-state-change absolute left-full ml-3 px-2.5 py-1 rounded-md bg-light-on-surface text-light-surface font-label text-label-sm whitespace-nowrap z-50">Captions</span>
+          </a>
+          <a href="../render-export-light/RenderExportLight.html" aria-label="Renders" class="group relative w-11 h-11 rounded-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">smart_display</span>
+            <span role="tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change ease-state-change absolute left-full ml-3 px-2.5 py-1 rounded-md bg-light-on-surface text-light-surface font-label text-label-sm whitespace-nowrap z-50">Renders</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col items-center gap-2 w-full px-2">
+        <button type="button" aria-label="Notifications, 2 finished jobs" class="group relative w-11 h-11 rounded-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-light-secondary text-light-on-secondary font-mono text-mono-sm leading-4 text-center tabular-nums">2</span>
+          <span role="tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change ease-state-change absolute left-full ml-3 px-2.5 py-1 rounded-md bg-light-on-surface text-light-surface font-label text-label-sm whitespace-nowrap z-50">Notifications (2)</span>
+        </button>
+        <a href="../brand-kits-light/BrandKitsLight.html" aria-label="Settings" class="group relative w-11 h-11 rounded-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-high flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+          <span role="tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change ease-state-change absolute left-full ml-3 px-2.5 py-1 rounded-md bg-light-on-surface text-light-surface font-label text-label-sm whitespace-nowrap z-50">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="relative z-10 flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="h-16 shrink-0 border-b border-light-outline-variant bg-light-surface/90 backdrop-blur-xl px-6 flex items-center justify-between gap-4">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-body-sm min-w-0">
+          <a href="../home-dashboard-light/HomeDashboardLight.html" class="text-light-on-surface-variant hover:text-light-on-surface transition-colors">Workspace</a>
+          <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          <a href="../course-library-light/CourseLibraryLight.html" class="text-light-on-surface-variant hover:text-light-on-surface transition-colors">QA Foundations</a>
+          <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          <a href="../script-editor-light/ScriptEditorLight.html" class="text-light-on-surface-variant hover:text-light-on-surface transition-colors">Lesson 1.2</a>
+          <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          <span class="text-light-on-surface font-medium">Voice Studio</span>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-64 lg:w-72">
+            <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">Global search</span>
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+            <input type="search" placeholder="Search lessons, scripts, voices..." class="w-full min-h-[36px] pl-9 pr-14 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline text-light-on-surface placeholder:text-light-on-surface-variant text-body-sm focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <kbd class="absolute right-2 px-1.5 py-0.5 rounded-sm bg-light-surface-container-high text-light-on-surface-variant font-mono text-mono-sm">Ctrl+K</kbd>
+          </label>
+
+          <div class="inline-flex items-center gap-2.5 min-h-[36px] pl-2.5 pr-3 py-1 rounded-full bg-light-surface-container border border-light-outline" role="status" aria-live="polite">
+            <div class="relative w-6 h-6 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 -rotate-90" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="#C6C5D7" stroke-width="2.5" fill="none"></circle>
+                <circle cx="12" cy="12" r="9" stroke="#0E13AF" stroke-width="2.5" fill="none" stroke-dasharray="56.5" stroke-dashoffset="18" stroke-linecap="round"></circle>
+              </svg>
+            </div>
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Cloning voice · 68%</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">~22m</span>
+            </div>
+          </div>
+
+          <button type="button" aria-label="Creator profile" class="w-9 h-9 rounded-full overflow-hidden border border-light-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhPOda_FnSL-9VA45yfY1r_VIW6E4wpAP46bWfhPMYaYBc5YGnAne-rkUByLxeArlu2KO_2GckMhoqWz0CYABWbLmDC-r1qT0Vop62SwDkf9-Lirwo6DZpoz0TFm4oAe-bpcxTN-1v0Q0TA7DJZ_GEahmDBfp4M2M70mwejhktSlHPwzALmKzziv63_oGDrPPyC9qDEG7crS_GSgLhLu2zUQNc3_R-kRi_ASsN86q18bm3UB625Fa8" alt="Course creator avatar" class="w-full h-full object-cover">
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Voice Studio -->
+      <main class="flex-1 p-6 flex flex-col gap-6 max-w-[1376px] w-full mx-auto">
+        <!-- Speed Estimate Banner + Flow CTA -->
+        <div class="rounded-xl bg-light-surface-container border border-light-outline-variant px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">speed</span>
+            <p id="speed-estimate-text" class="text-body-sm text-light-on-surface">
+              This lesson: about <span class="font-semibold text-light-primary tabular-nums">80 minutes</span> in your voice, about <span class="font-medium text-light-on-surface tabular-nums">6 minutes</span> with a stock voice.
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Offline neural synthesis · 0 cloud calls</span>
+            <a href="../scenes-timeline-light/ScenesTimelineEditorLight.html" class="inline-flex items-center gap-1.5 min-h-[36px] px-4 py-1.5 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-sm hover:opacity-90">
+              <span>Open in Scenes</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Voice Gallery + Record Sample -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Left: My Voice + Stock Voices (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Voices</h1>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- My Voice (Clone) -->
+              <article id="card-my-voice" class="rounded-xl bg-light-surface-container border-2 border-light-primary p-4 flex flex-col justify-between gap-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h2 class="font-title text-title-md text-light-on-surface">My voice (clone)</h2>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface border border-light-outline text-light-primary font-label text-label-sm">AI</span>
+                    </div>
+                    <p class="text-body-sm text-light-on-surface-variant">Consent recorded · 98% match</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-status-ready/15 border border-status-ready/40 text-light-on-surface font-label text-label-sm">Ready</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <button type="button" class="play-sample-btn inline-flex items-center gap-1.5 min-h-[32px] px-3 py-1 rounded-md bg-light-surface hover:bg-light-surface-container-high border border-light-outline text-light-on-surface font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+                    <span>Play sample</span>
+                  </button>
+                  <button id="select-my-voice" type="button" class="font-label text-label-sm text-light-primary font-medium">Selected · from Course</button>
+                </div>
+              </article>
+
+              <!-- Stock Voice: Michael -->
+              <article id="card-stock-michael" class="rounded-xl bg-light-surface-container border border-light-outline-variant p-4 flex flex-col justify-between gap-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 class="font-title text-title-md text-light-on-surface">Michael (stock)</h2>
+                    <p class="text-body-sm text-light-on-surface-variant">Warm, clear · Fast synthesis</p>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface border border-light-outline text-light-on-surface-variant font-label text-label-sm">6m render</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <button type="button" class="play-sample-btn inline-flex items-center gap-1.5 min-h-[32px] px-3 py-1 rounded-md bg-light-surface hover:bg-light-surface-container-high border border-light-outline text-light-on-surface font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+                    <span>Play sample</span>
+                  </button>
+                  <button id="select-michael" type="button" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Use for lesson</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right: Record-a-sample Teleprompter (5 cols) -->
+          <article class="lg:col-span-5 rounded-xl bg-light-surface-container border border-light-outline-variant p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Record a new voice sample</h2>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-status-ready/15 border border-status-ready/40 text-light-on-surface font-label text-label-sm">
+                <span class="w-2 h-2 rounded-full bg-status-ready" aria-hidden="true"></span>
+                <span>Quiet room (-54 dB)</span>
+              </span>
+            </div>
+            <p class="rounded-lg bg-light-surface border border-light-outline p-3 text-body-sm text-light-on-surface leading-relaxed">
+              &#34;Read clearly at your natural pace: Software testing helps teams catch costly issues before a single user sees them...&#34;
+            </p>
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex-1 flex flex-col gap-1">
+                <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-variant">
+                  <span>Input level</span>
+                  <span id="record-timer">00:42 / 01:00</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+                  <div class="h-full w-3/4 bg-status-ready rounded-full"></div>
+                </div>
+              </div>
+              <button id="btn-record-sample" type="button" class="inline-flex items-center gap-1.5 min-h-10 px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-90">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+                <span id="record-btn-label">Record</span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Per-Scene Clip List with Speech Check -->
+        <section class="flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Scene clips &amp; speech check</h2>
+            <span id="clips-summary" class="font-label text-label-sm text-light-on-surface-variant">1 clip needs review · older takes preserved for A/B comparison</span>
+          </div>
+
+          <!-- Flagged Clip Card -->
+          <article id="flagged-clip-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-light-surface-container border border-status-attention p-5 flex flex-col gap-4">
+            <header class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Scene 03 · CrowdStrike, July 2024</h3>
+                <p id="clip-meta" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">01:18 · My voice (clone) · Take 2</p>
+              </div>
+              <span id="clip-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-attention/15 border border-status-attention/40 text-light-on-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px] text-status-attention" aria-hidden="true">warning</span>
+                <span>Speech check flagged</span>
+              </span>
+            </header>
+
+            <div class="rounded-md bg-light-surface border border-light-outline p-3 flex items-center gap-1.5 h-14" aria-label="Audio waveform">
+              <span class="w-1.5 h-4 bg-light-primary/60 rounded-full"></span>
+              <span class="w-1.5 h-8 bg-light-primary/60 rounded-full"></span>
+              <span class="w-1.5 h-10 bg-light-secondary rounded-full"></span>
+              <span class="w-1.5 h-6 bg-light-secondary rounded-full"></span>
+              <span class="w-1.5 h-9 bg-status-attention rounded-full"></span>
+              <span class="w-1.5 h-7 bg-status-attention rounded-full"></span>
+              <span class="w-1.5 h-5 bg-light-primary/60 rounded-full"></span>
+              <span class="w-1.5 h-8 bg-light-primary/60 rounded-full"></span>
+              <span class="w-1.5 h-4 bg-light-primary/60 rounded-full"></span>
+              <span class="ml-auto font-mono text-mono-sm text-light-on-surface-variant tabular-nums">00:46</span>
+            </div>
+
+            <!-- Optional A/B Compare Drawer -->
+            <div id="ab-compare-box" hidden class="rounded-lg bg-light-surface border border-light-outline p-3 flex flex-wrap items-center justify-between gap-3">
+              <span class="text-body-sm text-light-on-surface">Comparing Take 1 (01:19, 94% match) vs Take 2 (01:18, flagged on &#34;POS terminal&#34;)</span>
+              <button id="btn-keep-take1" type="button" class="px-3 py-1 rounded-md bg-light-surface-container border border-light-outline text-label-sm text-light-primary hover:bg-light-surface-container-high">Restore Take 1</button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <p id="speech-check-diff" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+                Heard: <span class="px-1.5 py-0.5 rounded-sm bg-status-attention/20 border border-status-attention/40 text-light-on-surface font-medium">&#34;pure stamina&#34;</span> · Expected: <span class="text-light-on-surface font-medium">&#34;POS terminal&#34;</span>
+              </p>
+              <div class="flex items-center gap-2.5">
+                <button id="btn-ab-compare" type="button" class="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-md bg-light-surface border border-light-outline text-light-on-surface hover:bg-light-surface-container-high font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">compare</span>
+                  <span>A/B Compare (Take 1 vs 2)</span>
+                </button>
+                <button id="btn-regenerate-clip" type="button" class="inline-flex items-center gap-1.5 min-h-[36px] px-4 py-1.5 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-sm hover:opacity-90">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+                  <span>Regenerate clip</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Passing Clip Card -->
+          <article class="rounded-xl bg-light-surface-container border border-light-outline-variant p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface">Scene 01 · Title &amp; Hook</h3>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">00:38 · My voice (clone) · Speech check passed (99%)</p>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-ready/15 border border-status-ready/40 text-light-on-surface font-label text-label-sm">
+                <span class="w-2 h-2 rounded-full bg-status-ready" aria-hidden="true"></span>
+                <span>Verified</span>
+              </span>
+              <button type="button" class="play-sample-btn min-h-[36px] px-3.5 py-1.5 rounded-md bg-light-surface border border-light-outline text-light-on-surface hover:bg-light-surface-container-high font-label text-label-sm">Play</button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var myCard = document.getElementById('card-my-voice');
+      var stockCard = document.getElementById('card-stock-michael');
+      var myBtn = document.getElementById('select-my-voice');
+      var stockBtn = document.getElementById('select-michael');
+      var speedText = document.getElementById('speed-estimate-text');
+
+      function selectVoice(isMyVoice) {
+        if (isMyVoice) {
+          myCard.className = 'rounded-xl bg-light-surface-container border-2 border-light-primary p-4 flex flex-col justify-between gap-3';
+          stockCard.className = 'rounded-xl bg-light-surface-container border border-light-outline-variant p-4 flex flex-col justify-between gap-3';
+          myBtn.textContent = 'Selected · from Course';
+          myBtn.className = 'font-label text-label-sm text-light-primary font-medium';
+          stockBtn.textContent = 'Use for lesson';
+          stockBtn.className = 'font-label text-label-sm text-light-on-surface-variant hover:text-light-primary';
+          speedText.innerHTML = 'This lesson: about <span class="font-semibold text-light-primary tabular-nums">80 minutes</span> in your voice, about <span class="font-medium text-light-on-surface tabular-nums">6 minutes</span> with a stock voice.';
+        } else {
+          stockCard.className = 'rounded-xl bg-light-surface-container border-2 border-light-primary p-4 flex flex-col justify-between gap-3';
+          myCard.className = 'rounded-xl bg-light-surface-container border border-light-outline-variant p-4 flex flex-col justify-between gap-3';
+          stockBtn.textContent = 'Selected · Override';
+          stockBtn.className = 'font-label text-label-sm text-light-primary font-medium';
+          myBtn.textContent = 'Use for lesson';
+          myBtn.className = 'font-label text-label-sm text-light-on-surface-variant hover:text-light-primary';
+          speedText.innerHTML = 'Active voice: <span class="font-semibold text-light-primary">Michael (stock)</span> · estimated <span class="font-medium text-light-on-surface tabular-nums">6 minutes</span> for this lesson.';
+        }
+      }
+
+      myBtn.addEventListener('click', function () { selectVoice(true); });
+      stockBtn.addEventListener('click', function () { selectVoice(false); });
+
+      document.querySelectorAll('.play-sample-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var span = btn.querySelector('span:last-child') || btn;
+          span.textContent = span.textContent === 'Playing...' ? 'Play sample' : 'Playing...';
+        });
+      });
+
+      var recBtn = document.getElementById('btn-record-sample');
+      var recLabel = document.getElementById('record-btn-label');
+      recBtn.addEventListener('click', function () {
+        recLabel.textContent = recLabel.textContent === 'Record' ? 'Stop (00:48)' : 'Record';
+      });
+
+      var abBtn = document.getElementById('btn-ab-compare');
+      var abBox = document.getElementById('ab-compare-box');
+      abBtn.addEventListener('click', function () {
+        abBox.hidden = !abBox.hidden;
+      });
+
+      function markVerified(takeLabel) {
+        var card = document.getElementById('flagged-clip-card');
+        card.classList.remove('border-status-attention');
+        card.classList.add('border-status-ready');
+        document.getElementById('clip-meta').textContent = '01:18 · My voice (clone) · ' + takeLabel;
+        document.getElementById('clip-status-badge').className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-ready/15 border border-status-ready/40 text-light-on-surface font-label text-label-sm';
+        document.getElementById('clip-status-badge').innerHTML = '<span class="w-2 h-2 rounded-full bg-status-ready" aria-hidden="true"></span><span>Verified (98%)</span>';
+        document.getElementById('speech-check-diff').innerHTML = 'Speech check passed: <span class="text-light-on-surface font-medium">"POS terminal"</span> matched pronunciation guide.';
+        document.getElementById('clips-summary').textContent = 'All clips verified · ready for Scenes & Timeline';
+        abBox.hidden = true;
+      }
+
+      document.getElementById('btn-regenerate-clip').addEventListener('click', function () {
+        markVerified('Take 3');
+      });
+      document.getElementById('btn-keep-take1').addEventListener('click', function () {
+        markVerified('Take 1 (Restored)');
+      });
+    })();
+  </script>
+
+
+</body></html>

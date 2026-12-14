@@ -1,0 +1,143 @@
+import React from "react";
+import { useCurrentFrame } from "remotion";
+import { Card, Heading, PersonIcon, Pill, Pop, Reveal, Stage, Stamp, prog } from "../../kit";
+import { C } from "../../theme";
+import { LABEL, scene } from "../plan";
+
+const PEOPLE = Array.from({ length: 9 }, (_, i) => i);
+const JAILED = [1, 2, 4, 6, 7];
+const cardStyle: React.CSSProperties = { height: 360, boxSizing: "border-box", padding: 30, textAlign: "center" };
+
+export const Scene12: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { cue } = scene("scene-12");
+  const tStory = cue("real and serious story");
+  const tFrom = cue("From 1999");
+  const tHorizon = cue("Fujitsu's Horizon accounting software");
+  const tShort = cue("cash shortfalls");
+  const tFake = cue("did not exist");
+  const tPost = cue("Yet the Post Office");
+  const tRobust = cue("system was robust");
+  const tYears = cue("Between 1999 and 2015");
+  const tNum = cue("more than 900");
+  const tRun = cue("running those branches");
+  const tPros = cue("were prosecuted");
+  const tJail = cue("many were jailed");
+
+  const count = Math.round(900 * prog(frame, tNum, 30));
+  const gap = prog(frame, tShort + 12, 18);
+  const vanish = prog(frame, tFake, 18);
+
+  return (
+    <Stage label={LABEL}>
+      <Heading>The Post Office Horizon Scandal</Heading>
+      <Pop at={tStory} style={{ position: "absolute", right: 120, top: 156 }}>
+        <Pill size={36}>A true story</Pill>
+      </Pop>
+
+      <div style={{ position: "absolute", left: 120, top: 290, display: "flex", gap: 60 }}>
+        <Reveal at={tFrom} style={{ width: 520 }}>
+          <Card accent={C.blue} style={cardStyle}>
+            <Pill bg={C.blueSoft} size={36}>From 1999</Pill>
+            <svg width={260} height={160} viewBox="0 0 260 160" style={{ display: "block", margin: "14px auto 6px" }}>
+              <rect x="30" y="36" width="200" height="120" fill={C.blueSoft} stroke={C.blue} strokeWidth="6" />
+              {[0, 1, 2, 3, 4].map((i) => (
+                <path key={i} d={`M${20 + i * 44} 12 h44 v30 a22 16 0 0 1 -44 0 Z`} fill={i % 2 ? C.yellow : C.blue} />
+              ))}
+              <g opacity={prog(frame, tHorizon, 14)}>
+                <rect x="78" y="70" width="104" height="62" rx="8" fill={C.white} stroke={C.blue} strokeWidth="6" />
+                <path d="M94 116 V100 M118 116 V88 M142 116 V96 M166 116 V82" stroke={C.yellow} strokeWidth="12" />
+                <path d="M130 132 V150 M104 152 H156" stroke={C.blue} strokeWidth="7" strokeLinecap="round" />
+              </g>
+            </svg>
+            <Reveal at={tHorizon}>
+              <div style={{ fontSize: 48, fontWeight: 800, color: C.blue }}>
+                Horizon <span style={{ fontSize: 36, fontWeight: 600, color: C.grey }}>by Fujitsu</span>
+              </div>
+            </Reveal>
+          </Card>
+        </Reveal>
+
+        <Reveal at={tShort} style={{ width: 520, position: "relative" }}>
+          <Card accent={C.red} style={cardStyle}>
+            <div style={{ fontSize: 40, fontWeight: 800, color: C.red, lineHeight: 1.2 }}>Cash shortfall?</div>
+            <svg width={440} height={236} viewBox="0 0 440 236" style={{ display: "block", margin: "4px auto 0" }}>
+              <line x1="30" y1="184" x2="410" y2="184" stroke={C.grey} strokeWidth="4" />
+              <rect x="70" y="94" width="120" height="90" fill={C.blue} />
+              <rect x="250" y="94" width="120" height="90" fill={C.blueMid} />
+              <rect x="250" y={94 - 80 * gap} width="120" height={80 * gap} fill={C.redSoft} opacity={1 - vanish} />
+              <rect x="250" y={94 - 80 * gap} width="120" height={80 * gap} fill="none" stroke={C.red} strokeWidth="5" strokeDasharray="12 9" />
+              <text x="130" y="227" textAnchor="middle" fontSize="36" fontWeight="600" fill={C.ink}>Till</text>
+              <text x="310" y="227" textAnchor="middle" fontSize="36" fontWeight="600" fill={C.ink}>Horizon</text>
+            </svg>
+          </Card>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 150, textAlign: "center" }}>
+            <Stamp at={tFake} text="DID NOT EXIST" size={46} />
+          </div>
+        </Reveal>
+
+        <Reveal at={tPost} style={{ width: 520 }}>
+          <Card accent={C.yellow} style={cardStyle}>
+            <div style={{ fontSize: 40, fontWeight: 800, color: C.blue, lineHeight: 1.2 }}>Post Office</div>
+            <Pop at={tRobust} style={{ marginTop: 18 }}>
+              <div style={{ position: "relative", background: C.blueSoft, borderRadius: 28, padding: "18px 20px", fontSize: 44, fontWeight: 700, lineHeight: 1.2 }}>
+                “The system
+                <br />
+                is robust.”
+                <div style={{ position: "absolute", left: "50%", bottom: -15, width: 32, height: 32, marginLeft: -16, background: C.blueSoft, rotate: "45deg" }} />
+              </div>
+            </Pop>
+            <div style={{ marginTop: 16 }}>
+              <PersonIcon size={82} />
+            </div>
+          </Card>
+        </Reveal>
+      </div>
+
+      <Reveal at={tYears} style={{ position: "absolute", left: 120, width: 1680, top: 690 }}>
+        <Card style={{ height: 300, boxSizing: "border-box", padding: "24px 44px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ width: 600 }}>
+            <Pill bg={C.blue} color={C.white} size={36}>1999 – 2015</Pill>
+            <Reveal at={tNum} from="scale">
+              <div style={{ fontSize: 120, fontWeight: 800, color: C.blue, lineHeight: 1.15 }}>{count}+</div>
+            </Reveal>
+            <Reveal at={tNum + 10}>
+              <div style={{ fontSize: 40, fontWeight: 700 }}>sub-postmasters</div>
+            </Reveal>
+          </div>
+          <div style={{ width: 930, display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
+            <div style={{ display: "flex", gap: 4 }}>
+              {PEOPLE.map((i) => (
+                <Reveal key={i} at={tNum + i * 4} from="scale">
+                  <div style={{ position: "relative", width: 98, height: 110 }}>
+                    <PersonIcon size={98} color={frame >= tRun && frame < tPros ? C.blueMid : C.blue} />
+                    {JAILED.includes(i) && (
+                      <div
+                        style={{
+                          position: "absolute",
+                          left: 6,
+                          top: 0,
+                          width: 86,
+                          height: 106 * prog(frame, tJail + JAILED.indexOf(i) * 4, 14),
+                          background: `repeating-linear-gradient(90deg, transparent 0 14px, ${C.ink} 14px 22px)`,
+                        }}
+                      />
+                    )}
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            <div style={{ display: "flex", gap: 30 }}>
+              <Pop at={tPros}>
+                <Pill size={36}>Prosecuted</Pill>
+              </Pop>
+              <Pop at={tJail}>
+                <Pill bg={C.red} color={C.white} size={36}>Many jailed</Pill>
+              </Pop>
+            </div>
+          </div>
+        </Card>
+      </Reveal>
+    </Stage>
+  );
+};

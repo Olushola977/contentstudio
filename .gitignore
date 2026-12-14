@@ -1,0 +1,56 @@
+# Content Studio: what git leaves out. Everything here is either rebuilt automatically, too big,
+# private, or a copy of something that is kept elsewhere. Remove a line to track that file or folder.
+
+# --- Secrets -----------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# --- Dependencies and builds (restored with npm install / pip install) -------
+node_modules/
+app/dist/
+studio/dist/
+voice-tools/.venv-clone/
+voice-tools/.venv/
+__pycache__/
+*.pyc
+.vite/
+.cache/
+
+# --- Finished videos and renders (large; kept on disk in out/) ----------------
+/out/
+projects/*/out/
+*.mp4
+*.mov
+!studio_ui_design/**
+
+# --- Made again whenever needed ---------------------------------------------
+# Music: levelled copies made during a render, and composed tone previews.
+studio/public/music/
+tones-cache/
+projects/*/videos/*/music-leveled.wav*
+projects/*/videos/*/music-source.wav
+projects/*/videos/*/render-props.json
+# Half-written files
+*.part
+*.part.mp4
+*.leveling.wav
+*.tmp.wav
+
+# --- Your voice recordings (personal, and large) -----------------------------
+# The reference recording the cloned voice is made from.
+voice-samples/
+# Older takes saved before a voice was replaced (voiceover-sets/ and each video's voiceover-backups/).
+voiceover-sets/
+projects/*/videos/*/voiceover-backups/
+# NOTE: the voiced clips themselves (studio/public/voiceover/) ARE tracked: they took hours to make.
+# They grow by about 40 MB per lesson. To keep them out of git instead, add this line:
+# studio/public/voiceover/
+
+# --- Editor and system files --------------------------------------------------
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/settings.json
+.idea/

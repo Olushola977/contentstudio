@@ -1,0 +1,119 @@
+import React from "react";
+import { useCurrentFrame } from "remotion";
+import { BugIcon, Card, Cross, Heading, MagnifierIcon, Pill, Pop, Reveal, ScreenIcon, Stage, Tick, prog } from "../../kit";
+import { C } from "../../theme";
+import { LABEL, scene } from "../plan";
+
+export const Scene03: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { cue } = scene("scene-03");
+  const tOne = cue("Principle one");
+  const tFail = cue("When a test fails");
+  const tThere = cue("a defect is there");
+  const tPass = cue("all your tests pass");
+  const tNot = cue("haven't shown the product");
+  const tFree = cue("defect free");
+  const tLower = cue("Testing lowers the chance");
+  const tHiding = cue("still hiding");
+  const tAvoid = cue("So avoid promising");
+  const tNoBugs = cue("there are no bugs");
+  const tTested = cue("Say what you tested");
+  const tFound = cue("what you found");
+
+  const lower = prog(frame, tLower + 15, 60);
+  const strike = prog(frame, tNoBugs + 12, 14);
+  const cardStyle: React.CSSProperties = { height: 350, boxSizing: "border-box", padding: "26px 40px" };
+  const title: React.CSSProperties = { fontSize: 46, fontWeight: 800, color: C.blue };
+  const row: React.CSSProperties = { display: "flex", alignItems: "center", gap: 36, marginTop: 22 };
+
+  return (
+    <Stage label={LABEL}>
+      <Heading>Testing shows defects exist</Heading>
+      <Pop at={tOne} style={{ position: "absolute", right: 120, top: 156 }}>
+        <Pill size={40}>Principle 1</Pill>
+      </Pop>
+
+      <div style={{ position: "absolute", left: 120, right: 120, top: 280, display: "flex", gap: 60 }}>
+        <Reveal at={tFail} style={{ flex: 1 }}>
+          <Card accent={C.red} style={cardStyle}>
+            <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+              <Cross at={tFail + 8} />
+              <div style={title}>A test fails</div>
+            </div>
+            <div style={row}>
+              <ScreenIcon size={190} />
+              <div style={{ position: "relative", width: 160, height: 160 }}>
+                <Pop at={tThere} style={{ position: "absolute", left: 24, top: 24 }}>
+                  <BugIcon size={90} />
+                </Pop>
+                <Reveal at={tThere} from="left" style={{ position: "absolute", left: 4, top: 4 }}>
+                  <MagnifierIcon size={170} />
+                </Reveal>
+              </div>
+              <Pop at={tThere + 10}>
+                <Pill bg={C.redSoft} color={C.red} size={40}>Defect shown</Pill>
+              </Pop>
+            </div>
+          </Card>
+        </Reveal>
+
+        <Reveal at={tPass} style={{ flex: 1 }}>
+          <Card accent={C.green} style={cardStyle}>
+            <div style={title}>All tests pass</div>
+            <div style={{ display: "flex", gap: 22, marginTop: 20 }}>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Tick key={i} at={tPass + 8 + i * 6} size={64} color={C.green} tickColor={C.white} />
+              ))}
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 36, marginTop: 30 }}>
+              <Pop at={tNot}>
+                <div style={{ width: 130, height: 130, borderRadius: 65, border: `6px dashed ${C.grey}`, position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <div style={{ opacity: 0.25, display: "flex" }}>
+                    <BugIcon size={90} />
+                  </div>
+                  <div style={{ position: "absolute", fontSize: 72, fontWeight: 800, color: C.blue }}>?</div>
+                </div>
+              </Pop>
+              <Pop at={tFree}>
+                <Pill size={40}>Defect-free? Not proven</Pill>
+              </Pop>
+            </div>
+          </Card>
+        </Reveal>
+      </div>
+
+      <Reveal at={tLower} style={{ position: "absolute", left: 120, right: 120, top: 665 }}>
+        <Card style={{ padding: "28px 40px", display: "flex", alignItems: "center", gap: 36 }}>
+          <div style={{ fontSize: 36, fontWeight: 700, whiteSpace: "nowrap" }}>Chance of hidden defects</div>
+          <div style={{ flex: 1, height: 44, borderRadius: 22, background: C.greyLight, overflow: "hidden" }}>
+            <div style={{ width: `${100 - 82 * lower}%`, height: "100%", borderRadius: 22, background: C.blue }} />
+          </div>
+          <Pop at={tHiding}>
+            <Pill size={36}>Lower, not zero</Pill>
+          </Pop>
+        </Card>
+      </Reveal>
+
+      <div style={{ position: "absolute", left: 120, right: 120, top: 835, display: "flex", gap: 60 }}>
+        <Reveal at={tAvoid} from="left" style={{ flex: 1 }}>
+          <Card style={{ height: 140, boxSizing: "border-box", padding: "0 36px", display: "flex", alignItems: "center", gap: 28, background: C.redSoft }}>
+            <Cross at={tAvoid + 8} size={64} />
+            <div style={{ position: "relative", fontSize: 44, fontWeight: 700 }}>
+              “There are no bugs”
+              <div style={{ position: "absolute", left: 0, top: "52%", height: 7, width: `${strike * 100}%`, background: C.red, borderRadius: 4 }} />
+            </div>
+          </Card>
+        </Reveal>
+        <Reveal at={tTested} from="right" style={{ flex: 1 }}>
+          <Card style={{ height: 140, boxSizing: "border-box", padding: "0 36px", display: "flex", alignItems: "center", gap: 28, background: C.greenSoft }}>
+            <Tick at={tTested + 8} size={64} color={C.green} tickColor={C.white} />
+            <div style={{ display: "flex", gap: 14, fontSize: 40, fontWeight: 700, whiteSpace: "nowrap" }}>
+              <span>“Tested payments,</span>
+              <Reveal at={tFound} from="up" dist={20}>found 2 defects”</Reveal>
+            </div>
+          </Card>
+        </Reveal>
+      </div>
+    </Stage>
+  );
+};

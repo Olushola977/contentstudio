@@ -1,0 +1,15 @@
+{
+  "id": "dry-run-user/content-studio-clone-voice",
+  "title": "content-studio-clone-voice",
+  "code_file": "run_clone.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "dry-run-user/content-studio-voice-input"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "scene-01",
+    "title": "All tests passed. Users complain.",
+    "segments": [
+      "Picture this. Your team runs its tests, and every single one passes. You feel great, so you release. Then the messages start coming in. A customer can't pay a bill. Another one can't either. How can a product pass its tests and still fail real people? Seven testing principles help explain it."
+    ]
+  },
+  {
+    "id": "scene-02",
+    "title": "The Seven Testing Principles",
+    "segments": [
+      "Welcome to Lesson 1.2: The Seven Testing Principles. By the end of this video, you'll be able to state all seven principles from the current ISTQB syllabus, version four, and give an example of each. Think of them as practical wisdom. They help you decide what to test, when to test, and what your results really mean."
+    ]
+  },
+  {
+    "id": "scene-03",
+    "title": "Testing Shows Defects Exist",
+    "segments": [
+      "Principle one: testing shows the presence, not the absence, of defects. When a test fails because of a bug, you've shown that a defect is there. But when all your tests pass, you haven't shown the product is defect free. Testing lowers the chance that defects are still hiding. So avoid promising \"there are no bugs\". Say what you tested and what you found."
+    ]
+  },
+  {
+    "id": "scene-04",
+    "title": "Exhaustive Testing Is Impossible",
+    "segments": [
+      "Principle two: exhaustive testing is impossible. Except in trivial cases, you can't try every input and every path. Think about an amount field in a payment app, then add every account type, device and network condition. The combinations explode. So we choose wisely. We use test techniques, we set priorities, and we put most of our effort where the risk is highest."
+    ]
+  },
+  {
+    "id": "scene-05",
+    "title": "Early Testing Saves Money",
+    "segments": [
+      "Principle three: early testing saves time and money. Imagine a requirement that says a fee applies to transfers, but never says which transfers. If you catch that in a requirements review, you fix one sentence. If you miss it, developers build code on top of it, and that code carries new defects. Then you're fixing the requirement, the code and the tests."
+    ]
+  },
+  {
+    "id": "scene-06",
+    "title": "Defects Cluster Together",
+    "segments": [
+      "Principle four: defects cluster together. Defects usually aren't spread evenly across a system. A small number of components tend to contain most of the ones you find. In a banking app, the payments module might keep producing bugs while the profile page stays quiet. That's a signal. Follow the clusters, and use them to guide your risk-based testing."
+    ]
+  },
+  {
+    "id": "scene-07",
+    "title": "Tests Wear Out",
+    "segments": [
+      "Principle five: tests wear out. You may have seen this called the pesticide paradox in older material. If you run the same tests again and again, they find fewer new defects. So update your tests and your test data, and add new ones. Repeating tests still has value, though. Automated regression tests help confirm that changes haven't broken what used to work."
+    ]
+  },
+  {
+    "id": "scene-08",
+    "title": "Testing Depends on Context",
+    "segments": [
+      "Principle six: testing is context dependent. There's no single recipe that fits every product. With a payment system, you care deeply about money moving correctly and securely. With a game, you might focus on performance and how it feels to play. With a medical device, safety comes first, and you need careful evidence. Different risks call for different testing."
+    ]
+  },
+  {
+    "id": "scene-09",
+    "title": "Absence-of-Defects Fallacy",
+    "segments": [
+      "Principle seven: the absence-of-defects fallacy. Older material calls it the absence-of-errors fallacy. Removing defects doesn't make a product successful if it doesn't meet users' needs. Imagine a savings app that works exactly as specified, but nobody can figure out how to withdraw their money. That's why validation matters as well as verification."
+    ]
+  },
+  {
+    "id": "scene-10",
+    "title": "The Wallet App Puzzle",
+    "segments": [
+      "Let's put principles to work. A team has 200 regression tests for a wallet app. They passed for six releases. Yet customers kept reporting failures in the new bill-payment feature. What's going on? Pause for a moment. Which principles would you point to? Think about what those old tests were written to check."
+    ]
+  },
+  {
+    "id": "scene-11",
+    "title": "Why the Tests Missed It",
+    "segments": [
+      "Principle five, tests wear out, explains why the suite stopped finding problems. The same checks kept running while the product moved on. Principle four, defect clustering, says the bill-payment module deserves extra tests, because that's where failures are showing up. So the team should write new tests for bill payment, with fresh test data, and keep the regression suite up to date."
+    ]
+  },
+  {
+    "id": "scene-12",
+    "title": "The Post Office Horizon Scandal",
+    "segments": [
+      "Now a real and serious story. From 1999, the UK Post Office used Fujitsu's Horizon accounting software in its branches. Horizon reported cash shortfalls that did not exist. Yet the Post Office insisted the system was robust. Between 1999 and 2015, more than 900 sub-postmasters, the people running those branches, were prosecuted on Horizon's evidence, and many were jailed."
+    ]
+  },
+  {
+    "id": "scene-13",
+    "title": "Bugs, Errors and Defects",
+    "segments": [
+      "In 2019, a High Court judge ruled that Horizon \"contained bugs, errors and defects\". This is the starkest example of principle one. No amount of past testing proves that a system has no defects. When users report something strange, take it seriously and investigate. Behind the screen, there are real people whose lives can be affected."
+    ]
+  },
+  {
+    "id": "scene-14",
+    "title": "AI in Practice",
+    "segments": [
+      "Here's a quick AI tip. Ask an AI tool for one fintech example of each of the seven principles. Then don't just accept the answer. Check that every example really illustrates its principle, and replace any that don't. It's good practice for the principles, and for the habit of questioning what a tool tells you."
+    ]
+  },
+  {
+    "id": "scene-15",
+    "title": "The Seven Principles",
+    "segments": [
+      "Let's recap. One: testing shows the presence of defects, not their absence. Two: exhaustive testing is impossible. Three: early testing saves time and money. Four: defects cluster together. Five: tests wear out. Six: testing is context dependent. Seven: the absence-of-defects fallacy, meaning a product with fewer bugs can still fail its users."
+    ]
+  },
+  {
+    "id": "scene-16",
+    "title": "Check Yourself",
+    "segments": [
+      "Check yourself. Pause and think after each question. One: which principle argues for reviewing requirements before coding starts?",
+      "Two: what is the current ISTQB name for the pesticide paradox?",
+      "Three: a login form has a 20-character password field. Why can't we test every possible password?"
+    ]
+  },
+  {
+    "id": "scene-17",
+    "title": "Answers",
+    "segments": [
+      "Here are the answers. One: it's principle three, early testing saves time and money. Two: the current name is tests wear out. Three: exhaustive testing is impossible here, because the number of possible password combinations is astronomically large. Instead, we'd pick a smart set of passwords using test techniques and risk."
+    ]
+  },
+  {
+    "id": "scene-18",
+    "title": "Your Turn",
+    "segments": [
+      "Now for your homework. For each of the seven principles, write one sentence describing a situation from a fintech product where it applies. Keep it simple and specific, like a transfer, a wallet or a bill payment. Next up is Lesson 1.3: SDLC, STLC and Development Models. See you there."
+    ]
+  }
+]

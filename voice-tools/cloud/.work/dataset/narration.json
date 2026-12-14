@@ -1,0 +1,102 @@
+[
+  {
+    "id": "scene-01",
+    "title": "Cold open",
+    "segments": [
+      "You're at a shop. You pay by card. The POS terminal says \"Transaction failed.\" Then your phone buzzes: a debit alert. Your money is gone, but the payment didn't go through. What you just saw is a failure. And somewhere behind it is a defect, and behind that, a human mistake. Finding those problems before customers do is what software testing is about."
+    ]
+  },
+  {
+    "id": "scene-02",
+    "title": "Title and objectives",
+    "segments": [
+      "Welcome to Lesson 1.1: What is software testing? By the end of this video, you'll be able to define software testing and its main objectives, tell the difference between an error, a defect and a failure, and explain testing versus debugging, and verification versus validation."
+    ]
+  },
+  {
+    "id": "scene-03",
+    "title": "What testing is",
+    "segments": [
+      "Software testing is a set of activities to find defects and evaluate the quality of a software product. Notice: a set of activities, not just clicking buttons. Testing comes in two forms. Dynamic testing means running the software and observing what it does. Static testing means reviewing work products such as requirements, designs and code without running them. So when you read a requirements document and spot a contradiction, that's testing too."
+    ]
+  },
+  {
+    "id": "scene-04",
+    "title": "Why we test",
+    "segments": [
+      "Why do we test? To evaluate work products like requirements and code. To cause failures and find defects. To check that requirements are met. To build confidence in quality. To reduce the risk of poor quality reaching users. And, very importantly, to give stakeholders the information they need to make decisions, such as: are we ready to release? Testers don't decide alone whether software ships, but they provide the evidence for that decision."
+    ]
+  },
+  {
+    "id": "scene-05",
+    "title": "Error, defect, failure",
+    "segments": [
+      "Three words get mixed up all the time, so let's fix them now. An error, or mistake, is a human action that produces a wrong result. For example, a developer misreads the requirement. That error leaves a defect, also called a bug or a fault: a flaw in a work product, such as a wrong condition in the code. And a failure is what users actually see when that defective code runs: the system does something it shouldn't, or fails to do something it should. Error, then defect, then failure. A person makes a mistake, the mistake lives in the product, and the product misbehaves."
+    ]
+  },
+  {
+    "id": "scene-06",
+    "title": "Not every defect fails",
+    "segments": [
+      "Two subtleties. Not every defect causes a failure: a defect in code that never runs will never fail. And not every failure comes from a defect. A failure can come from the environment, for example a full disk."
+    ]
+  },
+  {
+    "id": "scene-07",
+    "title": "Worked example, the OTP bug",
+    "segments": [
+      "Let's see it in a real banking example. The requirement says: a transfer above five hundred thousand naira needs a one-time password, an OTP. The developer writes the condition, but types an extra zero: five million instead of five hundred thousand. That slip is the error, and the wrong number left in the code is the defect. Now a customer sends six hundred thousand naira. No OTP is requested. The money just goes. That is the failure. Here's what happens next. The tester reports the failure. The developer debugs: finds the cause, fixes it, and checks the fix. Notice that debugging is the developer's job, not the tester's. Then the tester runs a confirmation test, sending six hundred thousand naira again, and checks the OTP now appears. Finally, the tester runs regression tests on the transfer flow, to make sure the fix didn't break anything else."
+    ]
+  },
+  {
+    "id": "scene-08",
+    "title": "Verification and validation",
+    "segments": [
+      "Next, verification versus validation. Verification checks that the product meets its specified requirements. Did we build it right? Validation checks that it meets users' and stakeholders' real needs, in the environment where they'll actually use it. Did we build the right thing? An app can pass every written requirement and still fail validation. For example, if customers can't complete sign-up on their phones, the spec was met, but the users weren't served."
+    ]
+  },
+  {
+    "id": "scene-09",
+    "title": "Testing is not QA",
+    "segments": [
+      "People often use \"testing\" and \"quality assurance\" as if they're the same thing. They're not. Testing is product-oriented and corrective: it finds problems in what was built. Quality assurance is process-oriented and preventive: it improves how the team works, so fewer problems are created in the first place."
+    ]
+  },
+  {
+    "id": "scene-10",
+    "title": "The cost of late defects",
+    "segments": [
+      "Defects found late usually cost more to fix, because more work has been built on top of them. You'll often hear that a bug in production costs a hundred times more than one found in design. Be careful with that number. It traces back to 1980s IBM training notes, not a published study. The direction is real; the exact figure isn't. As a good tester, you check your sources."
+    ]
+  },
+  {
+    "id": "scene-11",
+    "title": "CrowdStrike, July 2024",
+    "segments": [
+      "Here's why this matters. On the nineteenth of July, 2024, a faulty content update to CrowdStrike's Falcon security software crashed about eight and a half million Windows computers worldwide. Airlines, banks and hospitals were disrupted. The update had passed CrowdStrike's own validation, because the validator itself had a bug. The bad update was live for only about seventy-eight minutes. That was enough. One gap in testing, multiplied by millions of users. That's why testing exists."
+    ]
+  },
+  {
+    "id": "scene-12",
+    "title": "Recap",
+    "segments": [
+      "Let's recap. Testing is a set of activities to find defects and evaluate quality, both static and dynamic. An error leads to a defect, which can lead to a failure. Testing finds problems, and debugging fixes them. Verification asks \"did we build it right?\", and validation asks \"did we build the right thing?\" And testing is not the same as quality assurance."
+    ]
+  },
+  {
+    "id": "scene-13",
+    "title": "Check yourself",
+    "segments": [
+      "Check yourself. Pause after each question. One: a field accepts dates in the wrong format because the developer forgot a validation rule. What is the error, the defect and the failure?",
+      "Two: is reviewing a requirements document testing? Why?",
+      "Three: an app meets every written requirement, but customers can't complete sign-up on their phones. Is that a verification or a validation problem?"
+    ]
+  },
+  {
+    "id": "scene-14",
+    "title": "Your tasks and outro",
+    "segments": [
+      "Now it's your turn. Pick an app you use every day, a bank, ride-hailing or food delivery app, and write down three failures you've seen. For each, guess the defect behind it, and decide whether it's a verification or a validation problem. Then try the AI exercise in your lesson page, and keep your AI log. See you in Lesson 1.2: the seven testing principles."
+    ]
+  }
+]
